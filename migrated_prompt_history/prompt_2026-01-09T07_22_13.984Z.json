@@ -1,0 +1,183 @@
+[
+  {
+    "id": 0,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "create a website for hostel mess managment \n",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1767943270,
+      "nanos": 418000000
+    }
+  },
+  {
+    "id": 1,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Defining Project Scope**\n\nOkay, I'm zeroing in on the core functionality: a React app using Tailwind for styling. My current focus is nailing down the UI/UX flow for hostel mess management and sketching how the Gemini API will be integrated for those smart features, especially the menu. Next steps are outlining the exact user interactions.\n\n\n**Expanding Feature Set**\n\nI've been concentrating on the expanded features. The system will encompass both a user dashboard (menu view, attendance, feedback) and an admin panel (menu management, attendance stats, inventory control, and feedback analysis). Gemini will drive the smart menu generation and the feedback summarization. I'm visualizing consumption analytics and designing components like sidebar navigation and data tables. I'm aiming for a professional color palette and mobile responsiveness. The tech stack is defined: React, Tailwind, Gemini, Recharts, Lucide, and Framer Motion.\n\n\n**Defining Implementation Steps**\n\nI'm now deep-diving into the project structure. I've mapped out the essential files: the React root, main layout, and the integrations with Gemini. I'm focusing on key components like the sidebar and various data tables. I'm also planning the core pages for both users and admins, and defining the data types in TypeScript. I'm considering optional animations for a better user experience. Additionally, the plan to inform the mess about attendance changes is in the scope. I'm using `gemini-3-flash-preview` for speedy menu generation and feedback summarization, and ensuring the API key is handled securely using `process.env`.\n\n\n**Defining Component Architecture**\n\nI'm now concretizing the component architecture. I've designed the key pages: Dashboard, MenuManagement, FeedbackAnalysis, and Inventory. I also have the core UI elements mapped out. Furthermore, I've got the data flowing and the types set up for the data model. Next, I'll be focusing on the integration of the Gemini API for the intelligent features, with the goal of getting the dashboard visuals and interaction flowing. I will also be working on those CRUD-like views for the simple admin views.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1767943270,
+      "nanos": 418000000
+    },
+    "doneTimestamp": {
+      "seconds": 1767943284,
+      "nanos": 555000000
+    }
+  },
+  {
+    "id": 2,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "metadata.json",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Application metadata with name and description.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\n{\n  \"name\": \"Hostel Mess Management Pro\",\n  \"description\": \"A comprehensive mess management system for hostels featuring AI-powered menu planning, inventory tracking, feedback analysis, and student attendance management.\"\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "index.html",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main HTML entry point with Tailwind CSS and Font configuration.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>MessPro - Hostel Mess Management</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n        body {\n            font-family: 'Inter', sans-serif;\n            background-color: #f8fafc;\n        }\n    </style>\n</head>\n<body>\n    <div id=\"root\"></div>\n</body>\n</html>\n"
+            }
+          ]
+        },
+        {
+          "path": "index.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "React entry point using the React 18 createRoot API.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nconst rootElement = document.getElementById('root');\nif (!rootElement) {\n  throw new Error(\"Could not find root element to mount to\");\n}\n\nconst root = ReactDOM.createRoot(rootElement);\nroot.render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);\n"
+            }
+          ]
+        },
+        {
+          "path": "types.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Global TypeScript interfaces and types.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nexport interface MenuItem {\n  id: string;\n  day: string;\n  meal: 'Breakfast' | 'Lunch' | 'Snacks' | 'Dinner';\n  dish: string;\n  calories: number;\n}\n\nexport interface InventoryItem {\n  id: string;\n  name: string;\n  quantity: number;\n  unit: string;\n  status: 'In Stock' | 'Low' | 'Out of Stock';\n  lastUpdated: string;\n}\n\nexport interface Feedback {\n  id: string;\n  studentName: string;\n  rating: number;\n  comment: string;\n  date: string;\n  category: 'Quality' | 'Service' | 'Hygiene' | 'Variety';\n}\n\nexport interface AttendanceRecord {\n  date: string;\n  meal: string;\n  totalPresent: number;\n  totalAbsent: number;\n}\n"
+            }
+          ]
+        },
+        {
+          "path": "services/geminiService.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Service for interacting with Gemini API for menu generation and feedback analysis.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { GoogleGenAI, Type } from \"@google/genai\";\n\nconst ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });\n\nexport const generateWeeklyMenu = async (preferences: string) => {\n  const response = await ai.models.generateContent({\n    model: 'gemini-3-flash-preview',\n    contents: `Generate a healthy hostel mess menu for 7 days (Monday to Sunday) for four meals (Breakfast, Lunch, Snacks, Dinner). \n    Preferences/Constraints: ${preferences}. Return the menu as a JSON array of objects with fields: day, meal, dish, calories.`,\n    config: {\n      responseMimeType: \"application/json\",\n      responseSchema: {\n        type: Type.ARRAY,\n        items: {\n          type: Type.OBJECT,\n          properties: {\n            day: { type: Type.STRING },\n            meal: { type: Type.STRING },\n            dish: { type: Type.STRING },\n            calories: { type: Type.NUMBER }\n          },\n          required: [\"day\", \"meal\", \"dish\", \"calories\"]\n        }\n      }\n    }\n  });\n\n  return JSON.parse(response.text || '[]');\n};\n\nexport const analyzeFeedback = async (feedbacks: any[]) => {\n  const feedbackText = feedbacks.map(f => `[${f.category}] ${f.comment} (${f.rating}/5)`).join('\\n');\n  const response = await ai.models.generateContent({\n    model: 'gemini-3-flash-preview',\n    contents: `Analyze the following hostel mess feedback and provide a concise summary including: \n    1. Overall sentiment.\n    2. Key areas of improvement.\n    3. Suggested action plan.\n    Feedback:\n    ${feedbackText}`,\n  });\n\n  return response.text;\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "components/Sidebar.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Navigation sidebar component.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { \n  LayoutDashboard, \n  Utensils, \n  ClipboardList, \n  Package, \n  MessageSquareQuote, \n  Users \n} from 'lucide-react';\nimport { Link, useLocation } from 'react-router-dom';\n\nconst Sidebar: React.FC = () => {\n  const location = useLocation();\n\n  const navItems = [\n    { name: 'Dashboard', path: '/', icon: <LayoutDashboard size={20} /> },\n    { name: 'Menu Planning', path: '/menu', icon: <Utensils size={20} /> },\n    { name: 'Attendance', path: '/attendance', icon: <ClipboardList size={20} /> },\n    { name: 'Inventory', path: '/inventory', icon: <Package size={20} /> },\n    { name: 'Feedback AI', path: '/feedback', icon: <MessageSquareQuote size={20} /> },\n  ];\n\n  return (\n    <div className=\"w-64 bg-white h-screen border-r border-slate-200 fixed left-0 top-0 flex flex-col\">\n      <div className=\"p-6 border-b border-slate-100\">\n        <h1 className=\"text-2xl font-bold text-orange-600 flex items-center gap-2\">\n          <Utensils /> MessPro\n        </h1>\n      </div>\n      <nav className=\"flex-1 p-4\">\n        <ul className=\"space-y-2\">\n          {navItems.map((item) => (\n            <li key={item.path}>\n              <Link\n                to={item.path}\n                className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${\n                  location.pathname === item.path\n                    ? 'bg-orange-50 text-orange-600 font-semibold'\n                    : 'text-slate-600 hover:bg-slate-50'\n                }`}\n              >\n                {item.icon}\n                {item.name}\n              </Link>\n            </li>\n          ))}\n        </ul>\n      </nav>\n      <div className=\"p-4 border-t border-slate-100 bg-slate-50\">\n        <div className=\"flex items-center gap-3\">\n          <div className=\"w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold\">\n            AD\n          </div>\n          <div>\n            <p className=\"text-sm font-semibold text-slate-900\">Admin User</p>\n            <p className=\"text-xs text-slate-500\">Mess Manager</p>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default Sidebar;\n"
+            }
+          ]
+        },
+        {
+          "path": "pages/Dashboard.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main dashboard with summary charts and stats.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { \n  BarChart, \n  Bar, \n  XAxis, \n  YAxis, \n  CartesianGrid, \n  Tooltip, \n  ResponsiveContainer, \n  LineChart, \n  Line \n} from 'recharts';\nimport { \n  Users, \n  TrendingDown, \n  Package, \n  CheckCircle \n} from 'lucide-react';\n\nconst mockAttendanceData = [\n  { name: 'Mon', count: 420 },\n  { name: 'Tue', count: 410 },\n  { name: 'Wed', count: 390 },\n  { name: 'Thu', count: 415 },\n  { name: 'Fri', count: 380 },\n  { name: 'Sat', count: 250 },\n  { name: 'Sun', count: 210 },\n];\n\nconst mockWasteData = [\n  { name: 'Mon', waste: 12 },\n  { name: 'Tue', waste: 8 },\n  { name: 'Wed', waste: 15 },\n  { name: 'Thu', waste: 5 },\n  { name: 'Fri', waste: 10 },\n  { name: 'Sat', waste: 4 },\n  { name: 'Sun', waste: 6 },\n];\n\nconst StatCard = ({ title, value, sub, icon, color }: any) => (\n  <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-start justify-between\">\n    <div>\n      <p className=\"text-sm text-slate-500 font-medium mb-1\">{title}</p>\n      <h3 className=\"text-2xl font-bold text-slate-900\">{value}</h3>\n      <p className=\"text-xs text-slate-400 mt-2\">{sub}</p>\n    </div>\n    <div className={`p-3 rounded-lg ${color}`}>\n      {icon}\n    </div>\n  </div>\n);\n\nconst Dashboard: React.FC = () => {\n  return (\n    <div className=\"space-y-6\">\n      <header>\n        <h2 className=\"text-2xl font-bold text-slate-800\">Mess Overview</h2>\n        <p className=\"text-slate-500 text-sm\">Real-time status of hostel mess operations.</p>\n      </header>\n\n      <div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6\">\n        <StatCard \n          title=\"Total Students\" \n          value=\"450\" \n          sub=\"Registered for current semester\"\n          icon={<Users className=\"text-blue-600\" />}\n          color=\"bg-blue-50\"\n        />\n        <StatCard \n          title=\"Meals Today\" \n          value=\"412\" \n          sub=\"Attendance confirmed for Lunch\"\n          icon={<CheckCircle className=\"text-green-600\" />}\n          color=\"bg-green-50\"\n        />\n        <StatCard \n          title=\"Waste Prediction\" \n          value=\"8%\" \n          sub=\"Reduced by 2% from last week\"\n          icon={<TrendingDown className=\"text-orange-600\" />}\n          color=\"bg-orange-50\"\n        />\n        <StatCard \n          title=\"Inventory Alerts\" \n          value=\"3\" \n          sub=\"Items currently below threshold\"\n          icon={<Package className=\"text-red-600\" />}\n          color=\"bg-red-50\"\n        />\n      </div>\n\n      <div className=\"grid grid-cols-1 lg:grid-cols-2 gap-6\">\n        <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm\">\n          <h3 className=\"text-lg font-bold text-slate-800 mb-6\">Weekly Attendance Trend</h3>\n          <div className=\"h-64\">\n            <ResponsiveContainer width=\"100%\" height=\"100%\">\n              <BarChart data={mockAttendanceData}>\n                <CartesianGrid strokeDasharray=\"3 3\" vertical={false} />\n                <XAxis dataKey=\"name\" />\n                <YAxis />\n                <Tooltip />\n                <Bar dataKey=\"count\" fill=\"#f97316\" radius={[4, 4, 0, 0]} />\n              </BarChart>\n            </ResponsiveContainer>\n          </div>\n        </div>\n\n        <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm\">\n          <h3 className=\"text-lg font-bold text-slate-800 mb-6\">Food Waste Analysis (%)</h3>\n          <div className=\"h-64\">\n            <ResponsiveContainer width=\"100%\" height=\"100%\">\n              <LineChart data={mockWasteData}>\n                <CartesianGrid strokeDasharray=\"3 3\" vertical={false} />\n                <XAxis dataKey=\"name\" />\n                <YAxis />\n                <Tooltip />\n                <Line type=\"monotone\" dataKey=\"waste\" stroke=\"#ef4444\" strokeWidth={2} />\n              </LineChart>\n            </ResponsiveContainer>\n          </div>\n        </div>\n      </div>\n\n      <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-hidden\">\n        <h3 className=\"text-lg font-bold text-slate-800 mb-4\">Upcoming Meal (Lunch)</h3>\n        <div className=\"flex items-center gap-6 p-4 bg-orange-50 rounded-lg\">\n          <img src=\"https://picsum.photos/100/100?food\" alt=\"Meal\" className=\"w-20 h-20 rounded-lg object-cover\" />\n          <div>\n            <h4 className=\"font-bold text-slate-900\">Paneer Butter Masala & Roti</h4>\n            <p className=\"text-slate-600 text-sm\">Estimated Calories: 450 kcal | Portions: 420</p>\n            <div className=\"mt-2 flex gap-2\">\n              <span className=\"px-2 py-1 bg-green-100 text-green-700 text-xs rounded font-medium\">Protein Rich</span>\n              <span className=\"px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded font-medium\">Vegetarian</span>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default Dashboard;\n"
+            }
+          ]
+        },
+        {
+          "path": "pages/MenuManagement.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "AI powered weekly menu planner.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState } from 'react';\nimport { generateWeeklyMenu } from '../services/geminiService';\nimport { Sparkles, Save, RotateCcw, AlertCircle } from 'lucide-react';\nimport { MenuItem } from '../types';\n\nconst MenuManagement: React.FC = () => {\n  const [loading, setLoading] = useState(false);\n  const [preferences, setPreferences] = useState('High protein, North Indian style, include one continental dinner');\n  const [menu, setMenu] = useState<MenuItem[]>([]);\n\n  const handleGenerate = async () => {\n    setLoading(true);\n    try {\n      const result = await generateWeeklyMenu(preferences);\n      setMenu(result);\n    } catch (error) {\n      console.error(\"Failed to generate menu\", error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];\n  const meals = ['Breakfast', 'Lunch', 'Snacks', 'Dinner'];\n\n  return (\n    <div className=\"space-y-6\">\n      <header className=\"flex justify-between items-center\">\n        <div>\n          <h2 className=\"text-2xl font-bold text-slate-800\">Smart Menu Planner</h2>\n          <p className=\"text-slate-500 text-sm\">Optimize nutrition and variety using AI.</p>\n        </div>\n        <div className=\"flex gap-2\">\n          <button className=\"flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50\">\n            <RotateCcw size={18} /> Reset\n          </button>\n          <button className=\"flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors\">\n            <Save size={18} /> Save Weekly Menu\n          </button>\n        </div>\n      </header>\n\n      <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4\">\n        <label className=\"block text-sm font-semibold text-slate-700\">Generation Preferences</label>\n        <div className=\"flex gap-4\">\n          <textarea\n            className=\"flex-1 p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none resize-none\"\n            rows={2}\n            value={preferences}\n            onChange={(e) => setPreferences(e.target.value)}\n            placeholder=\"e.g. Include more seasonal fruits, low spice on weekdays...\"\n          />\n          <button \n            onClick={handleGenerate}\n            disabled={loading}\n            className=\"px-6 py-2 bg-orange-600 text-white rounded-lg font-semibold flex items-center gap-2 hover:bg-orange-700 transition-colors disabled:opacity-50\"\n          >\n            {loading ? 'Thinking...' : <><Sparkles size={18} /> Generate</>}\n          </button>\n        </div>\n      </div>\n\n      <div className=\"overflow-x-auto\">\n        <table className=\"w-full bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm\">\n          <thead>\n            <tr className=\"bg-slate-50 text-left\">\n              <th className=\"p-4 font-bold text-slate-700 border-b w-32\">Day</th>\n              {meals.map(m => (\n                <th key={m} className=\"p-4 font-bold text-slate-700 border-b\">{m}</th>\n              ))}\n            </tr>\n          </thead>\n          <tbody>\n            {days.map(day => (\n              <tr key={day} className=\"border-b last:border-0 hover:bg-slate-50 transition-colors\">\n                <td className=\"p-4 font-semibold text-slate-900 bg-slate-50/50\">{day}</td>\n                {meals.map(meal => {\n                  const item = menu.find(i => i.day === day && i.meal === meal);\n                  return (\n                    <td key={`${day}-${meal}`} className=\"p-4 min-w-[200px]\">\n                      {item ? (\n                        <div>\n                          <p className=\"text-slate-900 font-medium\">{item.dish}</p>\n                          <span className=\"text-xs text-slate-400 font-mono\">{item.calories} kcal</span>\n                        </div>\n                      ) : (\n                        <span className=\"text-slate-300 text-xs italic\">No data</span>\n                      )}\n                    </td>\n                  );\n                })}\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n\n      {!menu.length && !loading && (\n        <div className=\"flex flex-col items-center justify-center p-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200\">\n          <AlertCircle size={48} className=\"text-slate-300 mb-4\" />\n          <p className=\"text-slate-500 font-medium text-lg\">Your menu is currently empty.</p>\n          <p className=\"text-slate-400 text-sm\">Hit \"Generate\" to create an AI-powered weekly schedule.</p>\n        </div>\n      )}\n    </div>\n  );\n};\n\nexport default MenuManagement;\n"
+            }
+          ]
+        },
+        {
+          "path": "pages/FeedbackAnalysis.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "AI feedback analysis tool.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState } from 'react';\nimport { analyzeFeedback } from '../services/geminiService';\nimport { MessageSquare, Star, BrainCircuit, ChevronRight, Clock } from 'lucide-react';\nimport { Feedback } from '../types';\n\nconst mockFeedbacks: Feedback[] = [\n  { id: '1', studentName: 'John Doe', rating: 4, comment: 'The breakfast was really good today, especially the parathas!', date: '2023-10-25', category: 'Quality' },\n  { id: '2', studentName: 'Jane Smith', rating: 2, comment: 'Dinner was too spicy. My stomach hurts.', date: '2023-10-24', category: 'Quality' },\n  { id: '3', studentName: 'Rahul Kumar', rating: 3, comment: 'Hygiene in the washing area needs improvement.', date: '2023-10-24', category: 'Hygiene' },\n  { id: '4', studentName: 'Alice Wong', rating: 5, comment: 'I love the new variety of snacks.', date: '2023-10-23', category: 'Variety' },\n  { id: '5', studentName: 'Bob Brown', rating: 2, comment: 'Service is slow during lunch peaks. Long queues.', date: '2023-10-23', category: 'Service' },\n];\n\nconst FeedbackAnalysis: React.FC = () => {\n  const [analysis, setAnalysis] = useState<string | null>(null);\n  const [analyzing, setAnalyzing] = useState(false);\n\n  const handleAnalyze = async () => {\n    setAnalyzing(true);\n    try {\n      const result = await analyzeFeedback(mockFeedbacks);\n      setAnalysis(result || 'No analysis available.');\n    } catch (error) {\n      console.error(error);\n    } finally {\n      setAnalyzing(false);\n    }\n  };\n\n  return (\n    <div className=\"space-y-6\">\n      <header className=\"flex justify-between items-center\">\n        <div>\n          <h2 className=\"text-2xl font-bold text-slate-800\">Feedback Insights</h2>\n          <p className=\"text-slate-500 text-sm\">Student reviews processed with Sentiment Analysis.</p>\n        </div>\n        <button \n          onClick={handleAnalyze}\n          disabled={analyzing}\n          className=\"bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-indigo-700 transition-colors disabled:opacity-50 shadow-md\"\n        >\n          {analyzing ? 'Processing...' : <><BrainCircuit size={18} /> Analyze with Gemini AI</>}\n        </button>\n      </header>\n\n      <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-6\">\n        <div className=\"lg:col-span-2 space-y-4\">\n          <h3 className=\"text-lg font-bold text-slate-800\">Recent Feedbacks</h3>\n          <div className=\"space-y-4\">\n            {mockFeedbacks.map((f) => (\n              <div key={f.id} className=\"bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex gap-4\">\n                <div className=\"flex-shrink-0\">\n                  <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-white ${\n                    f.rating >= 4 ? 'bg-green-500' : f.rating >= 3 ? 'bg-yellow-500' : 'bg-red-500'\n                  }`}>\n                    {f.rating}\n                  </div>\n                </div>\n                <div className=\"flex-1\">\n                  <div className=\"flex justify-between items-start mb-1\">\n                    <h4 className=\"font-bold text-slate-900\">{f.studentName}</h4>\n                    <span className=\"text-xs text-slate-400 flex items-center gap-1\"><Clock size={12}/> {f.date}</span>\n                  </div>\n                  <p className=\"text-slate-600 text-sm italic\">\"{f.comment}\"</p>\n                  <div className=\"mt-3\">\n                    <span className=\"text-[10px] uppercase tracking-wider font-bold text-slate-400 px-2 py-1 bg-slate-100 rounded-full\">{f.category}</span>\n                  </div>\n                </div>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        <div className=\"space-y-6\">\n          <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm sticky top-6\">\n            <h3 className=\"text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 text-indigo-600\">\n              <BrainCircuit size={20} /> AI Analysis Report\n            </h3>\n            {analysis ? (\n              <div className=\"prose prose-sm text-slate-600 space-y-4 leading-relaxed whitespace-pre-line\">\n                {analysis}\n              </div>\n            ) : (\n              <div className=\"text-center py-10\">\n                <MessageSquare size={48} className=\"mx-auto text-slate-200 mb-4\" />\n                <p className=\"text-slate-400 text-sm\">Click Analyze to generate report.</p>\n              </div>\n            )}\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default FeedbackAnalysis;\n"
+            }
+          ]
+        },
+        {
+          "path": "pages/Inventory.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Inventory management view.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { Search, Plus, Filter, AlertTriangle } from 'lucide-react';\nimport { InventoryItem } from '../types';\n\nconst mockInventory: InventoryItem[] = [\n  { id: '1', name: 'Basmati Rice', quantity: 250, unit: 'kg', status: 'In Stock', lastUpdated: '2023-10-25' },\n  { id: '2', name: 'Refined Oil', quantity: 45, unit: 'Liters', status: 'Low', lastUpdated: '2023-10-24' },\n  { id: '3', name: 'Wheat Flour (Atta)', quantity: 500, unit: 'kg', status: 'In Stock', lastUpdated: '2023-10-25' },\n  { id: '4', name: 'Salt', quantity: 0, unit: 'kg', status: 'Out of Stock', lastUpdated: '2023-10-20' },\n  { id: '5', name: 'Paneer', quantity: 15, unit: 'kg', status: 'Low', lastUpdated: '2023-10-25' },\n  { id: '6', name: 'Potatoes', quantity: 120, unit: 'kg', status: 'In Stock', lastUpdated: '2023-10-25' },\n];\n\nconst Inventory: React.FC = () => {\n  return (\n    <div className=\"space-y-6\">\n      <header className=\"flex justify-between items-center\">\n        <div>\n          <h2 className=\"text-2xl font-bold text-slate-800\">Inventory Tracking</h2>\n          <p className=\"text-slate-500 text-sm\">Monitor stock levels and manage supplies.</p>\n        </div>\n        <button className=\"bg-slate-900 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-slate-800 transition-colors shadow-sm\">\n          <Plus size={18} /> Add New Item\n        </button>\n      </header>\n\n      <div className=\"flex flex-col md:flex-row gap-4\">\n        <div className=\"relative flex-1\">\n          <Search className=\"absolute left-3 top-1/2 -translate-y-1/2 text-slate-400\" size={18} />\n          <input \n            type=\"text\" \n            placeholder=\"Search items...\" \n            className=\"w-full pl-10 pr-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none\"\n          />\n        </div>\n        <button className=\"px-4 py-2 border border-slate-200 rounded-lg flex items-center gap-2 text-slate-600 hover:bg-slate-50\">\n          <Filter size={18} /> Filters\n        </button>\n      </div>\n\n      <div className=\"grid grid-cols-1 md:grid-cols-3 gap-6\">\n        {mockInventory.map(item => (\n          <div key={item.id} className=\"bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden\">\n            {item.status !== 'In Stock' && (\n              <div className={`absolute top-0 right-0 p-1 px-3 text-[10px] font-bold uppercase tracking-widest ${\n                item.status === 'Low' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'\n              }`}>\n                {item.status}\n              </div>\n            )}\n            <h4 className=\"font-bold text-slate-900 text-lg mb-1\">{item.name}</h4>\n            <p className=\"text-3xl font-bold text-slate-800 mb-2\">\n              {item.quantity} <span className=\"text-sm font-normal text-slate-500\">{item.unit}</span>\n            </p>\n            <div className=\"flex justify-between items-center text-xs text-slate-400 mt-4 pt-4 border-t\">\n              <span>Updated: {item.lastUpdated}</span>\n              <button className=\"text-orange-600 font-semibold hover:underline\">Edit Stock</button>\n            </div>\n          </div>\n        ))}\n      </div>\n\n      {mockInventory.some(i => i.status === 'Out of Stock') && (\n        <div className=\"bg-red-50 border border-red-100 p-4 rounded-xl flex items-center gap-4\">\n          <div className=\"bg-red-500 p-2 rounded-lg text-white\">\n            <AlertTriangle size={24} />\n          </div>\n          <div className=\"flex-1\">\n            <h5 className=\"font-bold text-red-900\">Critical Stock Warning</h5>\n            <p className=\"text-sm text-red-700\">Some items are completely out of stock and require immediate restocking for the next meal cycle.</p>\n          </div>\n          <button className=\"bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm hover:bg-red-700 transition-colors\">\n            Order Now\n          </button>\n        </div>\n      )}\n    </div>\n  );\n};\n\nexport default Inventory;\n"
+            }
+          ]
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main application layout and routing.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React from 'react';\nimport { HashRouter as Router, Routes, Route } from 'react-router-dom';\nimport Sidebar from './components/Sidebar';\nimport Dashboard from './pages/Dashboard';\nimport MenuManagement from './pages/MenuManagement';\nimport FeedbackAnalysis from './pages/FeedbackAnalysis';\nimport Inventory from './pages/Inventory';\n\nconst App: React.FC = () => {\n  return (\n    <Router>\n      <div className=\"min-h-screen flex\">\n        <Sidebar />\n        <main className=\"flex-1 ml-64 p-8 bg-slate-50 min-h-screen\">\n          <Routes>\n            <Route path=\"/\" element={<Dashboard />} />\n            <Route path=\"/menu\" element={<MenuManagement />} />\n            <Route path=\"/inventory\" element={<Inventory />} />\n            <Route path=\"/feedback\" element={<FeedbackAnalysis />} />\n            <Route path=\"/attendance\" element={<AttendanceView />} />\n          </Routes>\n        </main>\n      </div>\n    </Router>\n  );\n};\n\nconst AttendanceView = () => (\n  <div className=\"space-y-6\">\n     <header>\n        <h2 className=\"text-2xl font-bold text-slate-800\">Meal Attendance</h2>\n        <p className=\"text-slate-500 text-sm\">Monitor student turnout and skip-meal requests.</p>\n      </header>\n      <div className=\"bg-white p-8 rounded-2xl border border-slate-200 text-center flex flex-col items-center justify-center min-h-[400px]\">\n        <img src=\"https://picsum.photos/400/200?abstract\" alt=\"Placeholder\" className=\"rounded-xl mb-6 opacity-80\" />\n        <h3 className=\"text-xl font-bold text-slate-900 mb-2\">Detailed Attendance Module</h3>\n        <p className=\"text-slate-500 max-w-md mx-auto mb-6\">\n          This section handles QR-code scanning, student IDs, and manual overrides. Integrating with hostel biometric systems for high-precision tracking.\n        </p>\n        <button className=\"px-6 py-2 bg-orange-600 text-white rounded-lg font-bold hover:bg-orange-700 transition-colors\">\n          Initialize Attendance System\n        </button>\n      </div>\n  </div>\n);\n\nexport default App;\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1767943284,
+      "nanos": 556000000
+    },
+    "doneTimestamp": {
+      "seconds": 1767943284,
+      "nanos": 564000000
+    }
+  }
+]
